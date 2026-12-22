@@ -1,0 +1,6 @@
+行星貼圖來源與授權
+Planet texture maps: Solar System Scope (https://www.solarsystemscope.com/textures/)
+授權：Creative Commons Attribution 4.0 International (CC BY 4.0)
+說明：根據 NASA 影像資料製作；本專案已將圖片縮小為 1024x512 的 JPG（水星、金星、地球、火星、木星、土星、天王星、海王星）。
+金星使用的是地表（雷達）貼圖，不是雲層貼圖。
+背景音樂 assets/audio/ambient.mp3 為自製合成音效，無版權問題。
