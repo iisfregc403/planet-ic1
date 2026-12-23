@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="行星旅行社：用互動方式認識太陽系八大行星，試算你在各星球的體重，並預約一趟虛擬的太陽系之旅。">
+  <meta property="og:title" content="行星旅行社 Planet Voyages">
+  <meta property="og:description" content="下一個假期，去太陽系。">
+  <title>行星旅行社 | 太陽系旅遊指南</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&family=Noto+Serif+TC:wght@700;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/reset.css">
+  <link rel="stylesheet" href="css/style.css">
+  <script src="js/data.js" defer></script>
+  <script src="js/main.js" defer></script>
+</head>
+<body>
+  <!-- 載入動畫 -->
+  <div id="loader" aria-hidden="true"><div class="loader-orbit"></div></div>
+  <noscript><p class="noscript">此網站需要開啟 JavaScript 才能顯示完整內容。</p></noscript>
+
+  <header class="site-header">
+    <nav class="nav wrap" aria-label="主選單">
+      <a class="logo" href="#top">行星<span>旅行社</span></a>
+      <ul class="menu" id="menu">
+        <li><a href="#planets">行星目錄</a></li>
+        <li><a href="#weight">體重換算</a></li>
+        <li><a href="#compare">數據比較</a></li>
+        <li><a href="#history">探索史</a></li>
+        <li><a href="#booking">預約座位</a></li>
+      </ul>
+      <button class="icon-btn" id="soundBtn" type="button" aria-pressed="false">星際背景音：關</button>
+      <button class="burger" id="burger" type="button" aria-label="開啟選單" aria-expanded="false" aria-controls="menu"><span></span><span></span><span></span></button>
+    </nav>
+    <div id="progress"></div>
+  </header>
+
+  <main id="top">
+    <!-- 首屏：星空 canvas + 純 CSS 軌道動畫 -->
+    <section class="hero">
+      <canvas id="stars" aria-hidden="true"></canvas>
+      <div class="wrap hero-inner">
+        <div>
+          <h1>下一個假期，<br>去太陽系</h1>
+          <p>從 427°C 的水星到 −200°C 的海王星，挑一顆你想拜訪的行星。</p>
+          <a class="btn" href="#planets">挑選行星</a>
+          <a class="btn ghost" href="#booking">直接預約</a>
+        </div>
+        <div class="orbits" role="img" aria-label="八顆行星繞著太陽公轉的動畫示意">
+          <span class="sun"></span>
+          <span class="orbit" style="--r:20;--t:6s;--c:#b5aca0"></span>
+          <span class="orbit" style="--r:30;--t:11s;--c:#f0c987"></span>
+          <span class="orbit" style="--r:40;--t:16s;--c:#4f9bef;--s:2px"></span>
+          <span class="orbit" style="--r:50;--t:24s;--c:#d1643f"></span>
+          <span class="orbit" style="--r:64;--t:38s;--c:#e0b98a;--s:8px"></span>
+          <span class="orbit" style="--r:77;--t:52s;--c:#ecd49c;--s:6px"></span>
+          <span class="orbit" style="--r:88;--t:70s;--c:#8fdde6;--s:4px"></span>
+          <span class="orbit" style="--r:98;--t:90s;--c:#4a6fe0;--s:4px"></span>
+        </div>
+      </div>
+    </section>
+
+    <!-- 數字統計：進入畫面時跳動 -->
+    <section class="stats-section">
+      <ul class="wrap stats">
+        <li class="reveal"><strong data-target="8">0</strong><span>顆行星，各有不同的天氣</span></li>
+        <li class="reveal"><strong data-target="150">0</strong><span>百萬公里，地球到太陽的距離</span></li>
+        <li class="reveal"><strong data-target="46">0</strong><span>億年，太陽系的年紀</span></li>
+      </ul>
+    </section>
+
+    <section id="planets">
+      <div class="wrap">
+        <h2>行星目錄</h2>
+        <p class="lead">點任何一張卡片，看這顆行星的旅遊簡介。</p>
+        <div class="filters" role="group" aria-label="行星分類">
+          <button type="button" class="chip" data-filter="全部" aria-pressed="true">全部</button>
+          <button type="button" class="chip" data-filter="岩質行星" aria-pressed="false">岩質行星</button>
+          <button type="button" class="chip" data-filter="氣態巨行星" aria-pressed="false">氣態巨行星</button>
+          <button type="button" class="chip" data-filter="冰巨星" aria-pressed="false">冰巨星</button>
+        </div>
+        <div class="grid" id="planetGrid"></div>
+      </div>
+    </section>
+
+    <section id="weight" class="alt">
+      <div class="wrap">
+        <h2>你在別的星球有多重？</h2>
+        <p class="lead">輸入你在地球的體重，看看體重計在各星球會顯示多少。重力越大，數字越大。</p>
+        <form class="weight-form" id="weightForm">
+          <label for="kg">我的體重（公斤）</label>
+          <input id="kg" type="number" min="1" max="300" value="60">
+        </form>
+        <ul class="weight-list" id="weightList"></ul>
+      </div>
+    </section>
+
+    <section id="compare">
+      <div class="wrap">
+        <h2>八顆行星數據比較</h2>
+        <p class="lead">出發前先看看各地的環境條件。</p>
+        <div class="table-wrap">
+          <table>
+            <caption>數據為概略值，參考 NASA 公開資料。AU 是天文單位，1 AU 約為地球到太陽的距離。</caption>
+            <thead>
+              <tr><th scope="col">行星</th><th scope="col">距離太陽（AU）</th><th scope="col">直徑（km）</th><th scope="col">一天</th><th scope="col">一年</th><th scope="col">重力（地球 = 1）</th><th scope="col">衛星</th><th scope="col">溫度</th></tr>
+            </thead>
+            <tbody id="compareBody"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <section id="history" class="alt">
+      <div class="wrap">
+        <h2>人類的太空探索</h2>
+        <p class="lead">我們是怎麼一步一步飛到這裡的。</p>
+        <ol class="timeline">
+          <li class="reveal"><time datetime="1957">1957</time><h3>史普尼克 1 號</h3><p>人類第一顆人造衛星升空。</p></li>
+          <li class="reveal"><time datetime="1961">1961</time><h3>加加林進入太空</h3><p>尤里·加加林成為第一位進入太空的人。</p></li>
+          <li class="reveal"><time datetime="1969">1969</time><h3>阿波羅 11 號</h3><p>人類第一次踏上月球。</p></li>
+          <li class="reveal"><time datetime="1977">1977</time><h3>航海家 1、2 號</h3><p>陸續造訪外行星，至今仍在往星際空間飛行。</p></li>
+          <li class="reveal"><time datetime="2012">2012</time><h3>好奇號登陸火星</h3><p>在蓋爾撞擊坑著陸，調查火星是否曾適合生命。</p></li>
+          <li class="reveal"><time datetime="2022">2022</time><h3>韋伯太空望遠鏡</h3><p>公開第一批科學影像，把視野推向更遠的宇宙。</p></li>
+        </ol>
+      </div>
+    </section>
+
+    <section id="booking">
+      <div class="wrap booking">
+        <div>
+          <h2>預約你的座位</h2>
+          <p class="lead">填好資料，我們會為你保留一個虛擬座位。</p>
+          <aside class="note">
+            <h3>出發前須知</h3>
+            <dl>
+              <dt>行李</dt><dd>每人限帶 5 公斤，在木星上會變成 12.6 公斤。</dd>
+              <dt>防護</dt><dd>金星表面約 464°C，請務必穿好隔熱衣。</dd>
+              <dt>亂打的文本</dt><dd>蔡靚盈林湘芸蔡靚盈林湘芸蔡靚盈林湘芸蔡靚盈林湘芸</dd>
+            </dl>
+          </aside>
+        </div>
+        <form class="form" id="bookForm" novalidate>
+          <div class="field"><label for="fname">姓名</label><input id="fname" name="fname" type="text" autocomplete="name" placeholder="例如：王小明"><small class="hint"></small></div>
+          <div class="field"><label for="email">Email</label><input id="email" name="email" type="email" autocomplete="email" placeholder="name@example.com"><small class="hint"></small></div>
+          <div class="field"><label for="date">出發日期</label><input id="date" name="date" type="date"><small class="hint"></small></div>
+          <div class="field"><label for="dest">目的地</label><select id="dest" name="dest"></select><small class="hint"></small></div>
+          <div class="field"><label for="people">人數</label><input id="people" name="people" type="number" min="1" max="8" value="1"><small class="hint"></small></div>
+          <div class="field"><label for="budget">預算 <output id="budgetOut" for="budget">100 萬</output></label><input id="budget" name="budget" type="range" min="10" max="500" step="10" value="100"></div>
+          <fieldset class="full"><legend>艙等</legend>
+            <div class="choices">
+              <label><input type="radio" name="cabin" value="經濟艙" checked> 經濟艙</label>
+              <label><input type="radio" name="cabin" value="商務艙"> 商務艙</label>
+              <label><input type="radio" name="cabin" value="太空套房"> 太空套房</label>
+            </div>
+          </fieldset>
+          <fieldset class="full"><legend>加購項目</legend>
+            <div class="choices">
+              <label><input type="checkbox" name="extra" value="觀景窗座位"> 觀景窗座位</label>
+              <label><input type="checkbox" name="extra" value="零重力體驗"> 零重力體驗</label>
+              <label><input type="checkbox" name="extra" value="紀念太空衣"> 紀念太空衣</label>
+            </div>
+          </fieldset>
+          <div class="field full"><label for="note">想說的話</label><textarea id="note" name="note" rows="4" placeholder="例如：我想看土星環"></textarea></div>
+          <div class="full"><button class="btn" type="submit">預約座位</button><p id="formMsg" class="msg" role="status"></p></div>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <!-- 行星詳情彈窗 -->
+  <dialog id="modal" aria-labelledby="mTitle">
+    <div class="modal-body">
+      <figure>
+        <div class="planet3d" id="mPlanet">
+          <div class="ring ring-back"></div>
+          <div class="globe" id="mGlobe" role="img" title="左右拖曳可以轉動行星"></div>
+          <div class="ring ring-front"></div>
+        </div>
+        <figcaption>左右拖曳可以轉動行星</figcaption>
+      </figure>
+      <div>
+        <h2 id="mTitle"></h2>
+        <p id="mDesc"></p>
+        <dl class="facts" id="mFacts"></dl>
+        <p class="tip" id="mTip"></p>
+      </div>
+    </div>
+    <div class="modal-nav">
+      <button type="button" class="btn ghost" id="mPrev">上一顆</button>
+      <button type="button" class="btn ghost" id="mClose">關閉</button>
+      <button type="button" class="btn ghost" id="mNext">下一顆</button>
+    </div>
+  </dialog>
+
+  <footer class="site-footer">
+    <p class="wrap">行星貼圖：<a href="https://www.solarsystemscope.com/textures/" target="_blank" rel="noopener">Solar System Scope</a>（CC BY 4.0），有縮小尺寸。數據為概略值，參考 NASA 公開資料。</p>
+  </footer>
+  <button id="toTop" type="button" aria-label="回到頂部">↑</button>
+</body>
+</html>

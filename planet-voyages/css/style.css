@@ -1,0 +1,201 @@
+/* ===== 1. 設計變數（改這裡就能換整站風格）===== */
+:root{
+  --ink:#0d1126; --panel:#161b38; --deep:#10152e; --line:#2a3160;
+  --text:#e9ecf8; --muted:#a3abcc; --sun:#ffb84d; --bad:#ff8585; --ok:#7be0a4;
+  --fs-sm:.875rem; --fs-lg:1.2rem;
+  --fs-xl:clamp(1.75rem,4vw,2.5rem); --fs-hero:clamp(2.4rem,7vw,4.5rem);
+  --radius:10px;
+  --sans:"Noto Sans TC","Microsoft JhengHei",system-ui,sans-serif;
+  --serif:"Noto Serif TC","PMingLiU",serif;
+}
+
+/* ===== 2. 全站基礎 ===== */
+html{scroll-behavior:smooth}
+body{background:var(--ink);color:var(--text);font:400 1rem/1.8 var(--sans)}
+h1,h2,h3{font-family:var(--serif);line-height:1.3}
+a{color:inherit}
+::selection{background:var(--sun);color:var(--ink)}
+.wrap{width:min(1120px,92%);margin-inline:auto}
+section{padding:clamp(3.5rem,8vw,6rem) 0;scroll-margin-top:64px}
+section > .wrap > h2,.booking h2{font-size:var(--fs-xl);margin-bottom:.5rem}
+.lead{color:var(--muted);max-width:60ch;margin-bottom:2rem}
+.alt{background:var(--deep)}
+.noscript{background:var(--sun);color:var(--ink);padding:1rem;text-align:center}
+
+/* ===== 3. 載入動畫 ===== */
+#loader{position:fixed;inset:0;z-index:100;display:grid;place-items:center;background:var(--ink);transition:opacity .6s,visibility .6s}
+.loader-orbit{width:90px;aspect-ratio:1;border:1px solid var(--line);border-radius:50%;position:relative;animation:spin 1.2s linear infinite}
+.loader-orbit::after{content:"";position:absolute;top:0;left:50%;width:12px;aspect-ratio:1;translate:-50% -50%;border-radius:50%;background:var(--sun)}
+.loaded #loader{opacity:0;visibility:hidden}
+@keyframes spin{to{rotate:360deg}}
+
+/* ===== 4. 導覽列（毛玻璃）===== */
+.site-header{position:sticky;top:0;z-index:50;background:rgba(13,17,38,.6);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+.nav{display:flex;align-items:center;gap:1rem;min-height:64px}
+.logo{margin-right:auto;font:900 1.25rem var(--serif);text-decoration:none}
+.logo span{color:var(--sun)}
+.menu{display:flex;gap:1.5rem}
+.menu a{position:relative;padding:.25rem 0;color:var(--muted);text-decoration:none;transition:color .2s}
+.menu a::after{content:"";position:absolute;left:0;bottom:0;width:100%;height:2px;background:var(--sun);transform:scaleX(0);transform-origin:left;transition:transform .3s}
+.menu a:hover,.menu a:focus-visible{color:var(--text)}
+.menu a:hover::after,.menu a:focus-visible::after{transform:scaleX(1)}
+.icon-btn{padding:.35rem .9rem;border:1px solid var(--line);border-radius:999px;background:none;font-size:var(--fs-sm);cursor:pointer}
+.icon-btn[aria-pressed="true"]{background:var(--sun);border-color:var(--sun);color:var(--ink)}
+.burger{display:none;flex-direction:column;gap:5px;padding:.5rem;background:none;border:0;cursor:pointer}
+.burger span{width:24px;height:2px;background:var(--text);transition:transform .3s,opacity .3s}
+.burger[aria-expanded="true"] span:nth-child(1){transform:translateY(7px) rotate(45deg)}
+.burger[aria-expanded="true"] span:nth-child(2){opacity:0}
+.burger[aria-expanded="true"] span:nth-child(3){transform:translateY(-7px) rotate(-45deg)}
+#progress{position:absolute;left:0;bottom:-1px;height:2px;width:0;background:var(--sun)}
+
+/* ===== 5. 按鈕（光澤掃過）===== */
+.btn{position:relative;overflow:hidden;display:inline-block;padding:.75rem 1.6rem;border:1px solid var(--sun);border-radius:999px;background:var(--sun);color:var(--ink);font-weight:700;text-decoration:none;cursor:pointer}
+.btn::before{content:"";position:absolute;top:0;bottom:0;left:-60%;width:40%;background:linear-gradient(90deg,transparent,rgba(255,255,255,.7),transparent);transform:skewX(-20deg);transition:left .6s}
+.btn:hover::before{left:130%}
+.btn.ghost{background:transparent;border-color:var(--line);color:var(--text)}
+.btn.ghost:hover{border-color:var(--sun)}
+.hero .btn + .btn{margin-left:.75rem}
+
+/* ===== 6. 首屏：星空 + 軌道 ===== */
+.hero{position:relative;overflow:hidden;display:grid;align-items:center;min-height:calc(100vh - 64px);padding:3rem 0}
+#stars{position:absolute;inset:0;width:100%;height:100%}
+.hero-inner{position:relative;display:grid;grid-template-columns:1.1fr .9fr;align-items:center;gap:3rem}
+.hero h1{font-size:var(--fs-hero);font-weight:900}
+.hero p{max-width:34ch;margin:1rem 0 2rem;color:var(--muted);font-size:var(--fs-lg)}
+.orbits{position:relative;width:100%;max-width:520px;aspect-ratio:1;justify-self:center}
+.sun{position:absolute;top:50%;left:50%;width:9%;aspect-ratio:1;translate:-50% -50%;border-radius:50%;background:radial-gradient(circle,#fff3c4,var(--sun) 60%);box-shadow:0 0 40px 10px rgba(255,184,77,.45)}
+.orbit{position:absolute;top:50%;left:50%;width:calc(var(--r) * 1%);aspect-ratio:1;translate:-50% -50%;border:1px solid rgba(255,255,255,.1);border-radius:50%;animation:spin var(--t) linear infinite}
+.orbit::after{content:"";position:absolute;top:0;left:50%;width:calc(6px + var(--s,0px));aspect-ratio:1;translate:-50% -50%;border-radius:50%;background:var(--c)}
+
+/* ===== 7. 數字統計 ===== */
+.stats-section{padding:0}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:1.5rem;padding:2.5rem 0;border-block:1px solid var(--line)}
+.stats strong{display:block;font:900 clamp(2.2rem,5vw,3.5rem)/1.1 var(--serif);color:var(--sun)}
+.stats span{color:var(--muted)}
+
+/* ===== 8. 行星卡片（Grid + Flex）===== */
+.filters{display:flex;flex-wrap:wrap;gap:.5rem;margin-bottom:1.5rem}
+.chip{padding:.4rem 1.1rem;border:1px solid var(--line);border-radius:999px;background:none;cursor:pointer;transition:background .2s,color .2s}
+.chip:hover{border-color:var(--sun)}
+.chip[aria-pressed="true"]{background:var(--sun);border-color:var(--sun);color:var(--ink)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));grid-auto-flow:dense;gap:1.25rem}
+.card{display:flex;flex-direction:column;overflow:hidden;border:1px solid var(--line);border-radius:var(--radius);background:radial-gradient(circle at 50% 0%,color-mix(in srgb,var(--c) 35%,transparent),var(--panel) 70%);cursor:pointer;transition:transform .3s,border-color .3s}
+.card:hover{transform:translateY(-4px);border-color:var(--c)}
+.card .planet3d{width:calc(100% - 3rem);margin:1.5rem auto;transition:transform .5s}
+.card:hover .planet3d{transform:scale(1.06)}
+/* 3D 行星：貼圖橫向移動 + 上層陰影做出球體感 */
+.planet3d{position:relative;aspect-ratio:1}
+.globe{position:relative;z-index:2;width:100%;height:100%;border-radius:50%;background-size:auto 100%;background-repeat:repeat-x;cursor:grab;touch-action:pan-y;box-shadow:0 0 30px rgba(255,255,255,.15)}
+.globe::after{content:"";position:absolute;inset:0;border-radius:50%;background:radial-gradient(circle at 32% 28%,rgba(255,255,255,.18),transparent 35%,rgba(0,0,0,.45) 68%,rgba(0,0,0,.85))}
+.globe.dragging{cursor:grabbing}
+/* 土星環：一半在行星後面，一半在前面 */
+.ring{display:none;position:absolute;top:-15%;left:-15%;width:130%;height:130%;border-radius:50%;pointer-events:none;background:radial-gradient(circle closest-side,transparent 0,transparent 52%,rgba(120,100,70,.55) 52%,rgba(120,100,70,.55) 60%,rgba(236,220,178,.95) 60%,rgba(236,220,178,.95) 78%,transparent 78%,transparent 81%,rgba(214,196,150,.9) 81%,rgba(214,196,150,.9) 98%,transparent 98%);transform:rotate(-16deg) perspective(900px) rotateX(72deg)}
+.ring-back{z-index:1;clip-path:inset(0 0 50% 0)}
+.ring-front{z-index:3;clip-path:inset(50% 0 0 0)}
+.saturn .ring{display:block}
+.saturn .globe{transform:scale(.58)}
+.card-body{flex:1;padding:0 1.1rem 1.1rem}
+.card h3 small{display:block;color:var(--muted);font:400 var(--fs-sm) var(--sans)}
+.card p{margin:.5rem 0 1rem;color:var(--muted);font-size:var(--fs-sm)}
+.card button{padding:.35rem 1rem;border:1px solid var(--c);border-radius:999px;background:none;cursor:pointer;transition:background .2s}
+.card button:hover{background:var(--c);color:var(--ink)}
+@media (min-width:1025px){
+  .card:nth-child(5n+1){grid-column:span 2;flex-direction:row;align-items:center}
+  .card:nth-child(5n+1) .planet3d{flex:none;width:40%;margin:1.5rem 2rem}
+}
+
+/* ===== 9. 體重換算 ===== */
+.weight-form{display:flex;flex-wrap:wrap;align-items:center;gap:1rem;margin-bottom:1.5rem}
+.weight-form input{width:8rem;padding:.6rem .8rem;border:1px solid var(--line);border-radius:8px;background:var(--ink)}
+.weight-list{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:.75rem}
+.weight-list li{display:flex;flex-direction:column;padding:.9rem 1rem;border:1px solid var(--line);border-radius:var(--radius);background:var(--ink)}
+.weight-list span{color:var(--muted);font-size:var(--fs-sm)}
+.weight-list output{font:700 1.4rem var(--serif);color:var(--sun)}
+
+/* ===== 10. 比較表格 ===== */
+.table-wrap{overflow-x:auto;border:1px solid var(--line);border-radius:var(--radius)}
+table{width:100%;min-width:760px;border-collapse:collapse}
+caption{caption-side:bottom;padding:.7rem;color:var(--muted);font-size:var(--fs-sm)}
+th,td{padding:.7rem 1rem;border-bottom:1px solid var(--line);text-align:right}
+th:first-child,td:first-child{text-align:left}
+thead th{position:sticky;top:0;background:var(--panel)}
+tbody tr:nth-child(even){background:rgba(255,255,255,.03)}
+tbody tr{transition:background .2s}
+tbody tr:hover{background:rgba(255,184,77,.1)}
+
+/* ===== 11. 時間軸（::before 畫線與圓點）===== */
+.timeline{position:relative;max-width:720px;padding-left:2rem}
+.timeline::before{content:"";position:absolute;left:7px;top:0;bottom:0;width:2px;background:var(--line)}
+.timeline li{position:relative;margin-bottom:2rem}
+.timeline li::before{content:"";position:absolute;left:-2rem;top:.55rem;width:16px;aspect-ratio:1;border:3px solid var(--sun);border-radius:50%;background:var(--deep)}
+.timeline time{font:700 var(--fs-lg) var(--serif);color:var(--sun)}
+.timeline h3{font-size:1.1rem}
+.timeline p{color:var(--muted)}
+.reveal{opacity:0;transform:translateY(20px);transition:opacity .6s,transform .6s}
+.reveal.in{opacity:1;transform:none}
+
+/* ===== 12. 預約表單 ===== */
+.booking{display:grid;grid-template-columns:.8fr 1.2fr;gap:3rem;align-items:start}
+.note{padding:1.25rem;border:1px solid var(--line);border-radius:var(--radius);background:var(--panel)}
+.note h3{margin-bottom:.5rem}
+.note dt{margin-top:.5rem;color:var(--sun);font-weight:700}
+.note dd{color:var(--muted);font-size:var(--fs-sm)}
+.form{display:grid;grid-template-columns:1fr 1fr;gap:1.25rem}
+.form .full{grid-column:1 / -1}
+.field{display:flex;flex-direction:column;gap:.35rem}
+.form :is(input:not([type="radio"],[type="checkbox"],[type="range"]),select,textarea){padding:.65rem .8rem;border:1px solid var(--line);border-radius:8px;background:var(--panel)}
+.form :is(input,select,textarea):focus{outline:none;border-color:var(--sun);box-shadow:0 0 0 3px rgba(255,184,77,.25)}
+.form input[type="range"],.form input[type="radio"],.form input[type="checkbox"]{accent-color:var(--sun)}
+.form fieldset{padding:.8rem 1rem 1rem;border:1px solid var(--line);border-radius:var(--radius)}
+.form legend{padding:0 .5rem;color:var(--muted)}
+.choices{display:flex;flex-wrap:wrap;gap:.5rem 1.5rem}
+.form output{color:var(--sun);font-weight:700}
+.hint{min-height:1.2em;color:var(--bad);font-size:var(--fs-sm)}
+.field.error :is(input,select){border-color:var(--bad)}
+.msg{margin-top:1rem}
+.msg.ok{color:var(--ok)}
+.msg.bad{color:var(--bad)}
+
+/* ===== 13. 彈窗 ===== */
+dialog{width:min(860px,94vw);margin:auto;padding:0;border:1px solid var(--line);border-radius:14px;background:var(--panel);color:var(--text)}
+dialog::backdrop{background:rgba(5,7,20,.7);backdrop-filter:blur(6px)}
+dialog[open]{animation:pop .3s ease}
+@keyframes pop{from{opacity:0;transform:scale(.96)}}
+.modal-body{display:grid;grid-template-columns:1fr 1.2fr;gap:1.5rem;align-items:center;padding:1.5rem}
+.modal-body figcaption{color:var(--muted);font-size:var(--fs-sm);text-align:center}
+.modal-body h2{margin-bottom:.5rem}
+.facts{display:grid;grid-template-columns:auto 1fr;gap:.25rem 1rem;margin:1rem 0}
+.facts dt{color:var(--muted)}
+.tip{padding:.8rem 1rem;border-left:3px solid var(--sun);background:var(--ink);font-size:var(--fs-sm)}
+.modal-nav{display:flex;justify-content:space-between;gap:.5rem;padding:0 1.5rem 1.5rem}
+
+/* ===== 14. 頁尾與回到頂部 ===== */
+.site-footer{padding:2rem 0;border-top:1px solid var(--line);color:var(--muted);font-size:var(--fs-sm)}
+#toTop{position:fixed;right:1.25rem;bottom:1.25rem;z-index:40;width:46px;aspect-ratio:1;border:0;border-radius:50%;background:var(--sun);color:var(--ink);font-size:1.3rem;font-weight:700;cursor:pointer;opacity:0;visibility:hidden;transform:translateY(10px);transition:opacity .3s,transform .3s,visibility .3s}
+#toTop.show{opacity:1;visibility:visible;transform:none}
+
+/* ===== 15. RWD：平板 768–1024px ===== */
+@media (max-width:1024px){
+  .hero-inner{gap:2rem}
+  .menu{gap:1rem}
+  .booking{grid-template-columns:1fr;gap:2rem}
+}
+
+/* ===== 16. RWD：手機 <768px（漢堡選單）===== */
+@media (max-width:767px){
+  .burger{display:flex}
+  .menu{display:none;position:absolute;top:100%;left:0;right:0;flex-direction:column;gap:.25rem;padding:1rem 4%;background:rgba(13,17,38,.96);border-bottom:1px solid var(--line)}
+  .menu.open{display:flex}
+  .menu a{display:block;padding:.6rem 0}
+  .hero-inner{grid-template-columns:1fr}
+  .orbits{max-width:340px}
+  .stats{grid-template-columns:1fr}
+  .form,.modal-body{grid-template-columns:1fr}
+  .modal-body .planet3d{max-width:240px;margin:1rem auto}
+}
+
+/* 尊重「減少動態效果」設定 */
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation:none !important;transition:none !important;scroll-behavior:auto !important}
+  .reveal{opacity:1;transform:none}
+}
