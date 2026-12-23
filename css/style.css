@@ -1,5 +1,6 @@
 /* ===== 1. 設計變數（改這裡就能換整站風格）===== */
 :root{
+  color-scheme:dark; /* 日期圖示、下拉選單改用深色版（淺色圖示） */
   --ink:#0d1126; --panel:#161b38; --deep:#10152e; --line:#2a3160;
   --text:#e9ecf8; --muted:#a3abcc; --sun:#ffb84d; --bad:#ff8585; --ok:#7be0a4;
   --fs-sm:.875rem; --fs-lg:1.2rem;
@@ -14,6 +15,9 @@ html{scroll-behavior:smooth}
 body{background:var(--ink);color:var(--text);font:400 1rem/1.8 var(--sans)}
 h1,h2,h3{font-family:var(--serif);line-height:1.3}
 a{color:inherit}
+/* 按鈕與輸入框跟著淺色文字、清單不顯示圓點與數字 */
+button,input,select,textarea{font:inherit;color:var(--text)}
+:where(ul,ol){list-style:none;margin:0;padding:0}
 ::selection{background:var(--sun);color:var(--ink)}
 .wrap{width:min(1120px,92%);margin-inline:auto}
 section{padding:clamp(3.5rem,8vw,6rem) 0;scroll-margin-top:64px}
@@ -39,7 +43,7 @@ section > .wrap > h2,.booking h2{font-size:var(--fs-xl);margin-bottom:.5rem}
 .menu a::after{content:"";position:absolute;left:0;bottom:0;width:100%;height:2px;background:var(--sun);transform:scaleX(0);transform-origin:left;transition:transform .3s}
 .menu a:hover,.menu a:focus-visible{color:var(--text)}
 .menu a:hover::after,.menu a:focus-visible::after{transform:scaleX(1)}
-.icon-btn{padding:.35rem .9rem;border:1px solid var(--line);border-radius:999px;background:none;font-size:var(--fs-sm);cursor:pointer}
+.icon-btn{padding:.35rem .9rem;border:1px solid var(--sun);border-radius:999px;background:none;color:var(--text);font-size:var(--fs-sm);cursor:pointer}
 .icon-btn[aria-pressed="true"]{background:var(--sun);border-color:var(--sun);color:var(--ink)}
 .burger{display:none;flex-direction:column;gap:5px;padding:.5rem;background:none;border:0;cursor:pointer}
 .burger span{width:24px;height:2px;background:var(--text);transition:transform .3s,opacity .3s}

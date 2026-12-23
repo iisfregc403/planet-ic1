@@ -1,0 +1,6 @@
+/* 樣式重置：清掉瀏覽器預設的邊距與盒模型差異 */
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{-webkit-text-size-adjust:100%}
+img,svg,canvas{display:block;max-width:100%}
+button,input,select,textarea{font:inherit;color:inherit}
+ul,ol{list-style:none}
